@@ -1,0 +1,21 @@
+name: Profile Cards
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cards:
+    runs-on: ubuntu-slim
+    steps:
+      - uses: actions/checkout@v7
+      - uses: seijikohara/profile-cards-action@2ed855add28ddf605913673c5852fe3d647aab80 # v1.17.12
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          cards: overview,momentum,contributions,lifetime,composition,rhythm,cadence,repositories,portfolio,languages
+          layout: combined
+          themes: light,dark
